@@ -1,0 +1,34 @@
+{
+  "name": "super-mario-platformer",
+  "version": "1.0.0",
+  "description": "A Super Mario Bros style platformer game built with Kaboom.js",
+  "type": "module",
+  "main": "main-refactored.js",
+  "scripts": {
+    "start": "open index-refactored.html",
+    "test": "node tests/game.test.js",
+    "lint": "eslint js/*.js main-refactored.js tests/*.js",
+    "build": "echo 'No build step required for browser game'",
+    "dev": "echo 'Open index-refactored.html in your browser'"
+  },
+  "keywords": [
+    "game",
+    "platformer",
+    "mario",
+    "kaboom.js",
+    "javascript",
+    "browser-game"
+  ],
+  "author": "dizonrl20",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^9.34.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dizonrl20/paltformer-game.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
