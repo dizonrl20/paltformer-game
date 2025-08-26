@@ -1,0 +1,17 @@
+Create a simple Super Mario Bros–style platformer game using Kaboom.js.  
+Requirements:
+- Use plain HTML + JavaScript, no build tools.  
+- Include `index.html` that loads Kaboom from a CDN and runs `main.js`.  
+- In `main.js`, initialize Kaboom with a sky-blue background.  
+- Add:
+  - A controllable red square player that can move left/right with arrow keys and jump with spacebar.  
+  - A green ground that the player can stand on.  
+  - Basic gravity and collision using Kaboom’s physics.  
+- Code should be minimal, clear, and runnable by just opening `index.html` in a browser.  
+
+After that works, extend the game step by step:
+1. Replace the red square with a player sprite.  
+2. Add a coin collectible.  
+3. Add a simple enemy that moves back and forth.  
+4. Add win/lose conditions (touch coin = win, touch enemy = lose).  
+Explain each step in comments so I can follow along.

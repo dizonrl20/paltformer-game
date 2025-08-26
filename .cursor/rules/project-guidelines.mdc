@@ -1,0 +1,31 @@
+---
+description: Defines the automated maintenance protocol for keeping project documentation and records up-to-date.
+globs: ["**/*"]
+alwaysApply: true
+---
+# Automated Maintenance Protocol
+
+## 1. Protocol Objective
+To ensure that project-level documentation and records are kept consistently up-to-date without manual intervention. This protocol is executed by a dedicated **Maintenance Agent**.
+
+## 2. Trigger
+This protocol is automatically triggered after every successful merge of a Pull Request into the `develop` branch.
+
+## 3. Maintenance Agent Tasks
+Upon triggering, the Maintenance Agent will execute the following sequence of tasks:
+
+1.  **Update File System Map**:
+    - The agent will scan the entire project directory.
+    - It will regenerate the `docs/FILE_SYSTEM_MAP.md` document to reflect the current file and directory structure.
+
+2.  **Update Method Glossary**:
+    - The agent will perform a static analysis of the codebase to identify all public methods and functions.
+    - It will update the `docs/METHOD_GLOSSARY.md` with the definition location and primary usage locations for any new or modified methods.
+
+3.  **Update To-Do List**:
+    - The agent will scan the codebase for any new or removed `// TODO:` or `// FIXME:` comments.
+    - It will update the central `TODO.md` file, linking each item to the file and line number where the comment exists.
+
+4.  **Log Refactoring Efforts**:
+    - If the merged PR was tagged with `refactor`, the agent will extract the PR title and summary.
+    - It will append this information to the `docs/CODE_REFACTORING_LOG.md` to maintain a historical record of architectural improvements.

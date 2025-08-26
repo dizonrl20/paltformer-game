@@ -1,0 +1,35 @@
+---
+description: Core coding standards, patterns, and workflows enforced through automated, measurable checks.
+globs: ["**/*"]
+alwaysApply: true
+---
+# Coding Rules
+
+## 1. Core Patterns
+- **Simplicity and Maintainability**: Code must adhere to a maximum cyclomatic complexity of 10 per function, as verified by static analysis during the code review protocol.
+- **Code Duplication**: Code duplication must not exceed the 5% threshold set in the static analysis review stage. Existing functionality must be reused.
+- **File Size**: Files must not exceed 300 lines of code. Files approaching this limit must be refactored into smaller, single-responsibility modules.
+- **Consistency**: All code must pass the project's linter and formatter checks without errors.
+
+## 2. Environment & Data Handling
+- Code must be environment-agnostic and able to run in `dev`, `test`, and `prod` without modification.
+- **CRITICAL: Mock data is permitted ONLY within the `tests/` directory and for unit/integration tests.**
+- **FORBIDDEN in dev/prod environments:**
+  - Hardcoded sample data (e.g., `users = [{"name": "John Doe", "email": "test@example.com"}]`)
+  - Stub/fake API responses
+  - Mock database connections that return predefined data
+  - Any data that is not sourced from real databases, APIs, or configuration files
+- **Required in dev/prod:** All data must come from real data sources:
+  - Database queries against real dev/prod databases
+  - API calls to real dev/prod endpoints
+  - Configuration loaded from environment variables or config files
+- The `.env` file is considered read-only by agents and must never be overwritten.
+
+## 3. Change Management
+- Code modifications must be directly related to the assigned task or issue.
+- Bug fixes must be implemented using existing patterns. A new pattern may only be introduced if it is proven to be superior and the old pattern is fully removed as part of the same change.
+- Unrelated code must not be modified.
+
+## 4. Architecture
+- Agents must not make architectural changes (e.g., introducing a new framework, changing database schemas) unless explicitly instructed in a task that has been approved for architectural modification.
+- Functionality must be integrated into the existing application structure. One-off scripts are not permitted.

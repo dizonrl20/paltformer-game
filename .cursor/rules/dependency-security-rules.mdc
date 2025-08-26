@@ -1,0 +1,22 @@
+---
+description: Dependency management and security best practices
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Dependency Management
+
+1. Use package managers:
+   - Python: `pip` + lockfiles or Poetry
+   - JS/TS: `npm`, `pnpm`, or `yarn` with lockfiles
+2. Pin versions to prevent drift.
+3. Remove unused dependencies when refactoring.
+4. Only introduce new libraries if necessary; prefer proven packages.
+
+# Security Practices
+
+1. Never hardcode secrets or credentials in code.
+2. Always load sensitive values from environment variables.
+3. Ensure `.env` and other secret files are ignored by Git.
+4. Regularly review dependencies for known vulnerabilities.

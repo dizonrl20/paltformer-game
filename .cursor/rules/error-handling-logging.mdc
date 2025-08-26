@@ -1,0 +1,35 @@
+---
+description: Guidelines for structured, machine-parsable error handling and application logging.
+globs: ["**/*"]
+alwaysApply: true
+---
+# Error Handling & Logging Guidelines
+
+## 1. Error Handling Philosophy
+- **Fail Fast and Explicitly**: Don't hide errors. Let them surface early.
+- **User-Friendly Errors**: For client-facing errors, provide clear, actionable messages without exposing internal implementation details.
+- **Developer-Friendly Logs**: For internal logs, provide maximum context to help with debugging.
+
+## 2. Logging Levels
+Use the following standard logging levels:
+- **`DEBUG`**: Detailed diagnostic information, useful only for development and debugging. Should be disabled in production.
+- **`INFO`**: High-level information about the application's progress (e.g., server startup, request received).
+- **`WARN`**: Indicates a potential problem that doesn't prevent the current operation from completing but should be investigated (e.g., deprecated API usage, low disk space).
+- **`ERROR`**: A serious error that prevented an operation from completing. This requires immediate attention.
+- **`CRITICAL` / `FATAL`**: A critical error that may cause the entire application to shut down.
+
+## 3. Log Format
+All log entries must be structured (e.g., JSON) to be easily parsed and searched. Each entry should include:
+- **`timestamp`**: ISO 8601 format (e.g., `2023-10-27T10:00:00Z`).
+- **`level`**: `INFO`, `WARN`, `ERROR`, etc.
+- **`message`**: The log message.
+- **`service`**: The name of the service or component generating the log.
+- **`correlationId`**: A unique ID that tracks a single request across all services.
+- **`errorDetails`** (for `ERROR` and `CRITICAL`):
+    - `name`: The error class name.
+    - `stackTrace`: The full stack trace.
+    - `context`: Any relevant request data (e.g., request parameters, user ID), scrubbed of sensitive information.
+
+## 4. Alerting
+- **`ERROR` and `CRITICAL`** level logs must trigger an alert to the on-call team.
+- **`WARN`** logs should be monitored and reviewed regularly but should not trigger immediate alerts unless they exceed a certain threshold (e.g., >100 warnings in 5 minutes).

@@ -1,0 +1,19 @@
+---
+description: Automated documentation protocols for code and project structure.
+globs: ["**/*"]
+alwaysApply: true
+---
+# Documentation Rules
+
+## 1. Automated Docstring Generation
+- All new public functions, classes, and modules must have a complete docstring or JSDoc comment block.
+- This is a mandatory check in the "Reviewer Agent" validation stage. A PR will be rejected if documentation is missing.
+
+## 2. Automated README.md Generation
+- **Trigger**: The creation of a new subdirectory inside `src/features/` or `src/modules/` during a PR.
+- **Action**: The Author Agent must generate a `README.md` file within that new directory.
+- **Content**: The generated `README.md` must describe the module's purpose, its main components, and any specific usage instructions.
+
+## 3. Documentation Updates
+- Any modification to a function's signature (parameters, return type) or a module's public interface must trigger an update to its corresponding docstring and any relevant `README.md` files in the same PR.
+- This is verified by the Reviewer Agent, which will analyze the code changes and look for corresponding documentation updates.

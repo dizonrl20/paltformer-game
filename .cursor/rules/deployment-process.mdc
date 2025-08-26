@@ -1,0 +1,38 @@
+---
+description: Defines the branching strategy, CI/CD pipeline, and automated deployment workflow.
+globs: ["**/*"]
+alwaysApply: true
+---
+# Deployment Process Guidelines
+
+## 1. Branching Strategy
+We use a GitFlow-based branching model:
+- **`main`**: This branch contains production-ready code. It is only updated by merging from the `develop` branch during a release. Direct commits are forbidden.
+- **`develop`**: This is the primary development branch. All feature branches are created from `develop` and merged back into it. This branch represents the latest development changes.
+- **`feature/<feature-name>`**: For new features. Branched from `develop`.
+- **`bugfix/<bug-name>`**: For fixing non-urgent bugs. Branched from `develop`.
+- **`hotfix/<issue-name>`**: For critical production bugs. Branched from `main` and merged back into both `main` and `develop`.
+
+## 2. Environments
+- **`Development (Local)`**: Each developer's local machine.
+- **`Staging`**: A production-like environment for final testing before a release. It is automatically updated when code is merged into the `develop` branch.
+- **`Production`**: The live environment for end-users. It is updated only when `develop` is merged into `main`.
+
+## 3. Continuous Integration (CI)
+Every pull request targeting the `develop` or `main` branch must pass the following CI checks before it can be merged:
+1.  **Linting**: Code is checked against style guides.
+2.  **Unit & Integration Tests**: All tests must pass with a minimum of 80% code coverage.
+3.  **Build**: The application must build successfully.
+4.  **Security Scan**: Dependencies and code are scanned for known vulnerabilities.
+
+## 4. Continuous Deployment (CD)
+- **To Staging**: When a PR is merged into `develop`, the changes are automatically deployed to the Staging environment.
+- **To Production**:
+    1.  A release PR is created from `develop` to `main`.
+    2.  This PR must be reviewed and approved by the project lead.
+    3.  Once merged, a new Git tag is created for the release (e.g., `v1.2.0`).
+    4.  The new tag triggers an automated deployment to the Production environment.
+
+## 5. Rollback Strategy
+- **Automated Rollback**: If the production deployment fails its health checks, the CD pipeline will automatically roll back to the previously tagged version.
+- **Manual Rollback**: In case of a critical bug discovered after deployment, a hotfix is the preferred solution. If a hotfix is not possible, the previous production tag can be manually re-deployed.

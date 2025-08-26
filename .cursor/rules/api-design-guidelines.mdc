@@ -1,0 +1,60 @@
+---
+description: Standards for designing, documenting, and versioning RESTful APIs.
+globs: ["**/*"]
+alwaysApply: true
+---
+# API Design Guidelines
+
+## 1. General Principles
+- **Clarity and Predictability**: API endpoints and data structures should be intuitive and easy to understand.
+- **Consistency**: The API should be internally consistent. Similar concepts should be represented in the same way.
+- **Resource-Oriented**: Design the API around resources (nouns), not actions (verbs).
+
+## 2. Naming Conventions
+- **Endpoints**: Use plural nouns to denote a collection (e.g., `/users`, `/products`). Use a resource ID for a specific instance (e.g., `/users/{userId}`).
+- **Path Casing**: Use kebab-case for paths (`/user-profiles`).
+- **JSON Properties**: Use camelCase for JSON property keys (`firstName`, `emailAddress`).
+
+## 3. HTTP Methods
+Use standard HTTP methods to operate on resources:
+- `GET`: Retrieve a resource or a collection of resources.
+- `POST`: Create a new resource.
+- `PUT`: Update an existing resource completely.
+- `PATCH`: Partially update an existing resource.
+- `DELETE`: Delete a resource.
+
+## 4. Request & Response
+- **Content Type**: All requests and responses should use `Content-Type: application/json`.
+- **Successful Responses**:
+    - `200 OK`: For successful `GET`, `PUT`, `PATCH` requests.
+    - `201 Created`: For successful `POST` requests. The response should include a `Location` header pointing to the new resource.
+    - `204 No Content`: For successful `DELETE` requests or when a response body is intentionally empty.
+- **Data Nesting**: Avoid deep nesting in JSON responses. Aim for a flat structure where possible.
+
+## 5. Error Handling
+- Use standard HTTP status codes to indicate the nature of the error.
+- The response body for an error should be a consistent JSON object:
+  ```json
+  {
+    "error": {
+      "code": "INVALID_INPUT",
+      "message": "The 'email' field is required.",
+      "field": "email"
+    }
+  }
+  ```
+- **Client Errors (4xx)**:
+    - `400 Bad Request`: Invalid syntax or a validation error.
+    - `401 Unauthorized`: Authentication is required and has failed or has not been provided.
+    - `403 Forbidden`: The authenticated user does not have permission to access the resource.
+    - `404 Not Found`: The requested resource does not exist.
+- **Server Errors (5xx)**:
+    - `500 Internal Server Error`: A generic server error. Do not expose sensitive details in the message.
+
+## 6. Versioning
+- All API endpoints must be versioned. The version should be included in the URL path.
+- Example: `/api/v1/users`
+
+## 7. Pagination
+- For endpoints that return a collection of resources, use query parameters for pagination.
+- Example: `GET /users?page=1&limit=20`

@@ -1,0 +1,32 @@
+---
+description: Defines the mandatory, measurable testing standards for all code contributions.
+globs: ["**/*"]
+alwaysApply: true
+---
+# Testing Rules
+
+## 1. Code Coverage Requirements
+1.  **Project Minimum**: All code merged into the `develop` branch must meet or exceed a project-wide code coverage of **80%**.
+2.  **Critical Path Coverage**: Code within critical path directories (e.g., `src/core/`, `src/auth/`, `src/payment/`) must maintain a minimum code coverage of **95%**.
+3.  **New Feature Coverage**: Any new feature must be accompanied by tests that cover at least **80%** of its new code paths.
+
+## 2. Types of Tests
+1.  **Unit Tests**: Must be created for individual functions and modules to test logic in isolation.
+2.  **Integration Tests**: Must be created to test the interaction between two or more modules.
+3.  **End-to-End (E2E) Tests**: Used to test complete user workflows and are defined in the Playwright test suite.
+4.  **PWA / Mobile Behavior**:
+    - Layouts must be tested against standard viewport sizes (375px, 768px, 1280px).
+    - Touch interactions and service worker offline caching must be verified by E2E tests.
+
+## 3. Test Data and Mocking
+1.  **Mock data and stubs are ONLY permitted within the `tests/` directory.**
+2.  **FORBIDDEN outside tests/:** Mock APIs, stub databases, fake user data, or any hardcoded sample data in `src/`, `app/`, or any production code paths.
+3.  **Required for dev/prod code:** All data must be sourced from real databases, APIs, or environment variables.
+4.  Test data should be minimal and realistic.
+5.  No tests should make calls to live, production APIs or databases.
+
+## 4. Test Maintenance and Automation
+1.  Tests are a required part of the CI pipeline. A PR cannot be merged if any test fails.
+2.  When a feature is modified, its corresponding tests must be updated in the same PR.
+3.  Obsolete tests must be removed to maintain a healthy and accurate test suite.
+4.  Tests must be organized in dedicated `tests/` folders that mirror the project's `src/` structure.

@@ -1,0 +1,39 @@
+---
+description: Automated code review and validation protocol for AI agents.
+globs: ["**/*"]
+alwaysApply: true
+---
+# AI Code Review & Validation Protocol
+
+## 1. Objective
+This protocol defines the automated validation steps required for a Pull Request (PR) to be merged. The process is executed by two types of agents: an **Author Agent** that generates the code and a **Reviewer Agent** that validates it.
+
+## 2. Pre-Merge Validation Process
+A PR can only be merged into `develop` after all the following automated checks pass successfully.
+
+### Stage 1: Author Agent Pre-Submission Checks
+Before submitting a PR, the **Author Agent** must execute and pass this checklist locally:
+1.  **Linting**: Run the project's linter and fix all errors (`npm run lint` or equivalent).
+2.  **Formatting**: Format all code according to project standards (`prettier --write .` or equivalent).
+3.  **Unit & Integration Tests**: Run all existing tests. All tests must pass (`npm test` or equivalent).
+4.  **Test Generation**: Generate new unit tests for any new code paths introduced.
+5.  **Code Coverage Check**: Ensure test coverage meets or exceeds the project minimum (e.g., 80%).
+6.  **Build Verification**: Confirm the project builds successfully (`npm run build` or equivalent).
+
+### Stage 2: Reviewer Agent Automated PR Validation
+When a PR is opened, the **Reviewer Agent** will perform the following independent validations:
+1.  **CI Pipeline Execution**: Trigger the full CI pipeline, which re-runs all checks from Stage 1 in a clean environment.
+2.  **Static Code Analysis**:
+    - **Complexity Check**: Analyze the code with a tool like SonarQube or Code Climate to measure cyclomatic complexity. Reject if any function exceeds the configured threshold (e.g., complexity > 10).
+    - **Duplication Check**: Scan for duplicated code blocks. Reject if duplication is found above a set threshold (e.g., > 5%).
+    - **Security Scan**: Run a vulnerability scanner (like Snyk or Dependabot) on the code and its dependencies. Reject if any high-severity vulnerabilities are found.
+3.  **Logic & Edge Case Analysis**:
+    - The Reviewer Agent will attempt to write new, targeted tests for the changed code.
+    - If it can create a test that fails (i.e., finds a bug or an unhandled edge case), the PR is rejected with the failing test as the reason.
+4.  **Documentation Check**:
+    - Automatically verify that all new public functions, classes, and modules have corresponding docstrings or JSDoc comments. Reject if missing.
+    - Check if the `README.md` or other relevant documentation appears to have been updated if the changes are significant (e.g., new environment variables, new API endpoints).
+
+### Stage 3: Automated Merge
+- If all checks in Stage 2 pass, the PR is automatically approved and merged.
+- If any check fails, the PR is rejected. The **Author Agent** is then tasked with fixing the specific, reported failure and re-submitting.

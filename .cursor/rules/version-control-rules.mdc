@@ -1,0 +1,14 @@
+---
+description: Git and version control discipline
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Version Control Rules
+
+1. Always use Git for source control.
+2. Commit messages must be clear, descriptive, and reference the task or issue number.
+3. Never commit build artifacts, generated files, or secrets.
+4. Keep branches focused and small; merge frequently to avoid drift.
+5. Tag releases when deploying to prod.

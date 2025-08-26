@@ -1,0 +1,31 @@
+---
+description: Technical stack for backend, frontend, databases, search, and testing tools
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+# Technical Stack
+
+## Backend
+- Python is the backend language.
+
+## Frontend
+- HTML + JavaScript/TypeScript for frontend implementation.
+- Must support responsive design across standard device sizes:
+  - Mobile: 320px – 480px
+  - Tablet: 481px – 1024px
+  - Desktop: 1025px – 1920px
+- PWAs and touch interactions must be supported.
+
+## Databases
+- Use SQL databases only, never JSON file storage.
+- Maintain separate databases for **dev**, **test**, and **prod**.
+
+## Search
+- Use **Elasticsearch** (elastic.co hosting).
+- Maintain separate **dev** and **prod** indexes.
+
+## Testing Tools
+- Python for unit/integration tests.
+- Playwright for end-to-end tests.
